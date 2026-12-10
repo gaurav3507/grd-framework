@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its committed artifacts, please cite the paper below."
-title: "GRD: A calibrated test of the intervention assumption in causal representation learning"
+title: "GRD: Testing a precision-change precondition before interventional causal representation learning"
 type: software
 authors:
   - family-names: Goyal
@@ -17,8 +17,8 @@ authors:
     affiliation: "Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology"
 repository-code: "https://github.com/gaurav3507/grd-framework"
 license: MIT
-version: "0.2.0"
-date-released: "2026-10-08"
+version: "0.3.0"
+date-released: "2026-12-10"
 keywords:
   - causal representation learning
   - identifiability
@@ -27,7 +27,7 @@ keywords:
   - causal discovery
 preferred-citation:
   type: unpublished
-  title: "GRD: A calibrated test of the intervention assumption in causal representation learning"
+  title: "GRD: Testing a precision-change precondition before interventional causal representation learning"
   year: 2026
   notes: "Under review."
   authors:

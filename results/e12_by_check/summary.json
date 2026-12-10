@@ -1,0 +1,445 @@
+{
+  "note": "post hoc, not pre-registered; recomputed from committed E12 p-values",
+  "d": 10,
+  "k562": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "q": 0.05,
+        "n_real": 385,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 156,
+          "fake": 33
+        },
+        "T0i_BY": {
+          "real": 6,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 318,
+          "fake": 3
+        },
+        "T1_BY": {
+          "real": 295,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 213,
+          "fake": 0
+        },
+        "T2_BY": {
+          "real": 164,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 318,
+          "fake": 2
+        },
+        "T3_BY": {
+          "real": 292,
+          "fake": 0
+        }
+      },
+      {
+        "seed": 1,
+        "q": 0.05,
+        "n_real": 385,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 152,
+          "fake": 34
+        },
+        "T0i_BY": {
+          "real": 8,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 316,
+          "fake": 2
+        },
+        "T1_BY": {
+          "real": 295,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 194,
+          "fake": 0
+        },
+        "T2_BY": {
+          "real": 154,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 311,
+          "fake": 0
+        },
+        "T3_BY": {
+          "real": 285,
+          "fake": 0
+        }
+      },
+      {
+        "seed": 2,
+        "q": 0.05,
+        "n_real": 385,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 129,
+          "fake": 24
+        },
+        "T0i_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 310,
+          "fake": 0
+        },
+        "T1_BY": {
+          "real": 298,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 205,
+          "fake": 0
+        },
+        "T2_BY": {
+          "real": 169,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 314,
+          "fake": 0
+        },
+        "T3_BY": {
+          "real": 289,
+          "fake": 0
+        }
+      }
+    ],
+    "T0h_fake_size": {
+      "n": 150,
+      "alpha_0.05": 0.05333333333333334,
+      "alpha_0.01": 0.013333333333333334
+    }
+  },
+  "rpe1": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "q": 0.05,
+        "n_real": 145,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 10,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 5,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 136,
+          "fake": 46
+        },
+        "T0i_BY": {
+          "real": 109,
+          "fake": 39
+        },
+        "T1_BH": {
+          "real": 101,
+          "fake": 2
+        },
+        "T1_BY": {
+          "real": 82,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 35,
+          "fake": 1
+        },
+        "T2_BY": {
+          "real": 27,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 92,
+          "fake": 1
+        },
+        "T3_BY": {
+          "real": 74,
+          "fake": 0
+        }
+      },
+      {
+        "seed": 1,
+        "q": 0.05,
+        "n_real": 145,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 14,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 8,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 132,
+          "fake": 48
+        },
+        "T0i_BY": {
+          "real": 123,
+          "fake": 40
+        },
+        "T1_BH": {
+          "real": 93,
+          "fake": 1
+        },
+        "T1_BY": {
+          "real": 79,
+          "fake": 1
+        },
+        "T2_BH": {
+          "real": 34,
+          "fake": 1
+        },
+        "T2_BY": {
+          "real": 28,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 91,
+          "fake": 1
+        },
+        "T3_BY": {
+          "real": 80,
+          "fake": 1
+        }
+      },
+      {
+        "seed": 2,
+        "q": 0.05,
+        "n_real": 145,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 8,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 3,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 142,
+          "fake": 48
+        },
+        "T0i_BY": {
+          "real": 132,
+          "fake": 45
+        },
+        "T1_BH": {
+          "real": 92,
+          "fake": 1
+        },
+        "T1_BY": {
+          "real": 79,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 41,
+          "fake": 3
+        },
+        "T2_BY": {
+          "real": 29,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 91,
+          "fake": 0
+        },
+        "T3_BY": {
+          "real": 77,
+          "fake": 0
+        }
+      }
+    ],
+    "T0h_fake_size": {
+      "n": 150,
+      "alpha_0.05": 0.013333333333333334,
+      "alpha_0.01": 0.0
+    }
+  },
+  "norman": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "q": 0.05,
+        "n_real": 100,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 1,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 4,
+          "fake": 0
+        },
+        "T0i_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 100,
+          "fake": 1
+        },
+        "T1_BY": {
+          "real": 100,
+          "fake": 1
+        },
+        "T2_BH": {
+          "real": 59,
+          "fake": 1
+        },
+        "T2_BY": {
+          "real": 37,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 100,
+          "fake": 0
+        },
+        "T3_BY": {
+          "real": 100,
+          "fake": 0
+        }
+      },
+      {
+        "seed": 1,
+        "q": 0.05,
+        "n_real": 100,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 3,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 4,
+          "fake": 2
+        },
+        "T0i_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 100,
+          "fake": 1
+        },
+        "T1_BY": {
+          "real": 100,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 54,
+          "fake": 1
+        },
+        "T2_BY": {
+          "real": 33,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 99,
+          "fake": 1
+        },
+        "T3_BY": {
+          "real": 99,
+          "fake": 0
+        }
+      },
+      {
+        "seed": 2,
+        "q": 0.05,
+        "n_real": 100,
+        "n_fake": 50,
+        "T0h_BH": {
+          "real": 1,
+          "fake": 0
+        },
+        "T0h_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T0i_BH": {
+          "real": 2,
+          "fake": 0
+        },
+        "T0i_BY": {
+          "real": 0,
+          "fake": 0
+        },
+        "T1_BH": {
+          "real": 100,
+          "fake": 2
+        },
+        "T1_BY": {
+          "real": 100,
+          "fake": 0
+        },
+        "T2_BH": {
+          "real": 54,
+          "fake": 3
+        },
+        "T2_BY": {
+          "real": 32,
+          "fake": 0
+        },
+        "T3_BH": {
+          "real": 100,
+          "fake": 1
+        },
+        "T3_BY": {
+          "real": 99,
+          "fake": 1
+        }
+      }
+    ],
+    "T0h_fake_size": {
+      "n": 150,
+      "alpha_0.05": 0.05333333333333334,
+      "alpha_0.01": 0.02
+    }
+  }
+}

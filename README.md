@@ -6,17 +6,18 @@
 
 Reference implementation and committed result artifacts for
 
-> **GRD: A calibrated test of the intervention assumption in causal representation learning.**
-> Gaurav Goyal, Shailendra Tiwari, and Manju Khurana. Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology, Patiala, India. Manuscript in preparation, 2026.
+> **GRD: Testing a precision-change precondition before interventional causal representation learning.**
+> Gaurav Goyal, Shailendra Tiwari, and Manju Khurana. Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology, Patiala, India. Manuscript under review, 2026.
 
 GRD reframes latent causal recovery as a **selective decision problem**. Modern causal
 representation learning (CRL) results identify latent variables and their graph only under
 explicit conditions on environments, power, mechanism shifts, and measurement stability, yet
 an estimator returns *something* for every input. GRD adds a data-side decision layer:
 
-1. **Gate**: test estimator-coupled preconditions with a size-matched precision-difference
-   null and BH-FDR within each declared family; return a certified environment set `C` and a
-   recoverable resolution `d_rec = min(|C|, d*)`.
+1. **Gate**: test whether each environment carries the one-sided precision change that the
+   spectral precision-difference backbone uses, with a size-matched held-out Monte Carlo null
+   and BH selection at a nominal level `q`; return a certified environment set `C` and an
+   operational dimension cap `d_rec = min(|C|, d*)` (assumes distinct single targets).
 2. **Recover**: run the identifiable backbone **only** on `C`; withhold uncertified latents
    rather than numerically completing them.
 3. **Discover**: report a partial graph with explicit *decided* and *undecided* edge states.
@@ -38,16 +39,16 @@ amendments and the one post hoc correction are listed in `notes/TRACK_SHEET.md`.
 
 **Synthetic calibration** (ten seeds, `d = 5` latents). Under environment starvation the gate
 first restricts at `m = 4` while recovery is still `0.9908`, which drops below `0.90` only at
-`m = 2`. Measurement contamination fools the gate (declared failure class).
+`m = 2`. The gate certifies environments with measurement contamination (declared failure class).
 
 **Matched coverage against standard gates** (900 units, `results/e14`, `results/e15/synthetic`).
 On clean arms at q = 0.05 the gate certifies 80.5% of units with risk 0.0019; the energy-distance
 test has matched risk 0.032, the two-sided affine-invariant test and the one-sided
 affine-invariant variant certify 96 to 97% and never reach the gate's coverage. Bootstrap
 stability and the raw statistic rank as well or better (lower AURC); the gate's advantage is a
-calibrated operating point.
+statistically motivated operating point.
 
-**Real Perturb-seq screens** (BH q = 0.05, B = 9,999, three seeds, 50 pure-control
+**Real Perturb-seq screens** (BH at nominal q = 0.05, B = 9,999, three seeds, 50 pure-control
 pseudo-environments per seed; `results/e12_standard_tests`).
 
 | Dataset | Envs. | Gate (held-out) | Fakes | In-sample construction, fakes | Hotelling mean test |
@@ -55,6 +56,12 @@ pseudo-environments per seed; `results/e12_standard_tests`).
 | K562 (CRISPRi)   | 385 | 0, 0, 0    | 0/50 | 33, 34, 24 /50 | 318, 316, 310 |
 | RPE1 (CRISPRi)   | 145 | 10, 14, 8  | 0/50 | 46, 48, 48 /50 | 101, 93, 92 |
 | Norman (CRISPRa) | 100 | 1, 3, 1    | 0/50 | 0, 2, 0 /50    | 100, 100, 100 |
+
+Under Benjamini-Yekutieli (post hoc, recomputed from the committed p-values by
+`experiments/e12_by_check.py`, output in `results/e12_by_check`) the gate certifies 0, 0, 0 /
+5, 8, 3 / 0, 0, 0 and Hotelling detects 295-298 / 79-82 / 100, with at most one fake. The
+held-out gate's unadjusted p-values on the 150 fakes per dataset reject at 0.053 / 0.013 / 0.053
+at the 5% level. This is empirical calibration, not a proof of validity.
 
 **Why the gate abstains.** The mean shifts survive per-cell depth correction (verdict S1;
 `results/e12c_norman_depth`, `results/e12d_k562_depth`). Real covariance changes are mostly
@@ -66,11 +73,26 @@ attribution rejects nothing; an uncalibrated latent shift detector (iLCS) fires 
 pseudo-environment, and size-matched calibration does not bring it to 0.15 everywhere
 (`results/d4_heldout`).
 
-**Theory** (`notes/theory`). Validity of the pooled null under exchangeability, consistency of
-the verdict under BH or Benjamini-Yekutieli with the resolution condition (B+1) k q >= m c(m),
-and lower bounds that make the gate rate-optimal up to logarithmic factors on a hard subfamily.
+**Theory** (as in the submitted manuscript). One-sidedness of the statistic (Lemma 1); verdict
+consistency with the Monte Carlo resolution condition (B+1) k q >= m, conditional on valid
+null p-values (Theorem 1); detection of intervened environments and Davis-Kahan stability of
+the leading eigenvector (Corollary 1). With parents or observation noise that eigenvector is
+not the target's unmixing row. `notes/theory` holds earlier working notes (pooled null, lower
+bounds) that are not part of the submission.
 
 ---
+
+## Manuscript to artifact map
+
+| Manuscript item | Artifacts |
+|---|---|
+| Table 1, Fig. 2 (matched coverage, Sections 4.2-4.4) | `results/e14`, `results/e15/synthetic`, `results/e10_risk_coverage` |
+| Table 2 (autoencoder front end, Section 4.5) | `results/e16`, `results/e17` |
+| Table 3, Fig. 3 (Perturb-seq, Section 5.2) | `results/e12_standard_tests` (`summary.json`), BY check `results/e12_by_check` |
+| Section 5.3 (depth) | `results/e12c_norman_depth`, `results/e12d_k562_depth` |
+| Fig. 4, Section 5.4 (planted power, sign) | `results/e13_power_sign`, `results/e15/planted` |
+| Sections 5.5-5.7 (alignment, attribution, iLCS) | `results/d4_heldout` |
+| Appendix C (clean and capped pipelines) | `results/e1_full`, `results/e1_capped` |
 
 ## Repository layout
 
@@ -137,8 +159,14 @@ the same `D = 10` control-fit projected inputs as the gate, with a size-matched 
 ## Scope and limitations
 
 The implemented backbone assumes linear mixing, Gaussian latent noise, and known atomic
-reduced-variance hard-intervention targets. The gate is re-derived per backbone; this is one
-exact regime, not a universal certificate. The real pipeline runs in a control-fit
+reduced-variance hard-intervention targets. The gate tests the signature this spectral backbone
+uses, not identifiability in general: variance increases and mean shifts can identify latent
+directions for other estimators. The disjoint null is not exactly valid; its calibration is
+checked empirically on pure-control pseudo-environments and planted nulls. Graph edge decisions
+are operational outputs of ordered regression and can carry omitted-variable bias from
+unrecovered latents. The synthetic benchmark's resampling null and the real-data disjoint null
+are distinct implementations. Target-gene masking makes the observation map differ slightly
+across environments. The real pipeline runs in a control-fit
 10-dimensional projection, so linear exactness holds only there. The direction certificate is
 valid but vacuous below `n ~ 16,000`.
 
@@ -150,10 +178,10 @@ is in [`CITATION.cff`](CITATION.cff) (rendered as a "Cite this repository" butto
 ```bibtex
 @unpublished{goyal2026grd,
   author = {Goyal, Gaurav and Tiwari, Shailendra and Khurana, Manju},
-  title  = {{GRD}: A calibrated test of the intervention assumption
-            in causal representation learning},
+  title  = {{GRD}: Testing a precision-change precondition before
+            interventional causal representation learning},
   year   = {2026},
-  note   = {Manuscript in preparation. \url{https://github.com/gaurav3507/grd-framework}}
+  note   = {Manuscript under review. \url{https://github.com/gaurav3507/grd-framework}}
 }
 ```
 
